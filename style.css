@@ -56,7 +56,11 @@ main {
   border-radius: 4px;
 }
 
-@media (max-width: 600px) {
+.controls {
+  display: none;
+}
+
+@media (max-width: 600px), (any-pointer: coarse) {
   main {
     box-sizing: border-box;
     grid-template-columns: minmax(0, auto) minmax(0, 6rem);
@@ -67,11 +71,44 @@ main {
 
   #board {
     grid-column: 1;
-    width: min(300px, calc(100vw - 6rem - 36px), 46svh);
+    width: min(300px, calc(100vw - 6rem - 36px), calc(50svh - 44px));
   }
 
   .score {
     margin-left: 0;
+  }
+
+  .controls {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .controls button {
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #252521;
+    color: white;
+    font: 1.6rem/1 system-ui, sans-serif;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .controls button:active {
+    background: #505048;
+  }
+}
+
+@media (any-pointer: coarse) and (max-height: 480px) {
+  .preview {
+    width: 60px;
+  }
+
+  .score figure, .score h2 {
+    margin-top: 4px;
   }
 }
 

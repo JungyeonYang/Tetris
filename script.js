@@ -103,25 +103,20 @@ function dropOneRow() {
   draw();
 }
 
-function handleKeyDown(event) {
-  if (!currentPiece || event.ctrlKey || event.altKey || event.metaKey) return;
-  if (event.target === restartButton && event.key === " ") return;
-  switch (event.key) {
-    case "ArrowLeft":
-    case "ArrowRight":
-      tryMove(event.key === "ArrowLeft" ? -1 : 1, 0);
+function performAction(action) {
+  if (!currentPiece) return;
+  switch (action) {
+    case "left":
+    case "right":
+      tryMove(action === "left" ? -1 : 1, 0);
       break;
-    case "ArrowDown":
-      event.preventDefault();
+    case "softDrop":
       dropOneRow();
       return;
-    case "ArrowUp":
+    case "rotate":
       rotateClockwise();
       break;
-    case " ":
-      event.preventDefault();
-      // 키를 계속 누르고 있어도 새로 등장한 블록까지 연속 고정하지 않는다.
-      if (event.repeat) return;
+    case "drop":
       while (!collides(board, currentPiece.cells, currentPiece.x, currentPiece.y + 1)) {
         currentPiece.y += 1;
       }
@@ -130,8 +125,22 @@ function handleKeyDown(event) {
     default:
       return;
   }
-  event.preventDefault();
   draw();
+}
+
+const keyActions = new Map([
+  ["ArrowLeft", "left"], ["ArrowRight", "right"], ["ArrowUp", "rotate"],
+  ["ArrowDown", "softDrop"], [" ", "drop"]
+]);
+
+function handleKeyDown(event) {
+  if (!currentPiece || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.target instanceof HTMLButtonElement && event.key === " ") return;
+  const action = keyActions.get(event.key);
+  if (!action) return;
+  event.preventDefault();
+  if (action === "drop" && event.repeat) return;
+  performAction(action);
 }
 
 const canvas = document.getElementById("board");
@@ -201,4 +210,7 @@ restartButton.addEventListener("click", () => {
   canvas.focus();
 });
 document.addEventListener("keydown", handleKeyDown);
+document.querySelectorAll(".controls button").forEach(button => {
+  button.addEventListener("click", () => performAction(button.dataset.action));
+});
 startGame();
