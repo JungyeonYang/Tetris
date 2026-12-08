@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>테트리스</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <main aria-label="테트리스">
+      <canvas id="board" width="300" height="600" tabindex="-1" aria-label="테트리스 게임 보드"></canvas>
+      <section class="score" aria-labelledby="score-label">
+        <h1 id="score-label">점수</h1>
+        <p id="score">0</p>
+        <h2>레벨</h2>
+        <p id="level">1</p>
+        <figure>
+          <figcaption>다음 블록</figcaption>
+          <canvas class="preview" width="100" height="60" role="img"></canvas>
+        </figure>
+        <figure>
+          <figcaption>두 번째 다음</figcaption>
+          <canvas class="preview" width="100" height="60" role="img"></canvas>
+        </figure>
+        <p id="game-status" role="status"></p>
+        <button id="restart" type="button">다시 시작</button>
+      </section>
+    </main>
+  </body>
+</html>
